@@ -1,4 +1,6 @@
-import React from 'react';
+
+import React, { useState, useCallback } from 'react';
+
 import {
   View,
   Text,
@@ -8,7 +10,55 @@ import {
   Alert,
 } from 'react-native';
 
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useFocusEffect } from '@react-navigation/native';
+
+const PRODUCT_KEY = '@mobile_warehouse_products';
+const TRANSACTION_KEY = '@mobile_warehouse_transactions';
+
 export default function HomeScreen() {
+  const [products, setProducts] = useState([]);
+  const [transactions, setTransactions] = useState([]);
+
+  const loadDashboardData = async () => {
+    try {
+      const storedProducts = await AsyncStorage.getItem(PRODUCT_KEY);
+      const storedTransactions = await AsyncStorage.getItem(TRANSACTION_KEY);
+
+      setProducts(
+        storedProducts ? JSON.parse(storedProducts) : []
+      );
+
+      setTransactions(
+        storedTransactions ? JSON.parse(storedTransactions) : []
+      );
+    } catch (error) {
+      console.log('Gagal memuat data dashboard:', error);
+    }
+  };
+
+  useFocusEffect(
+    useCallback(() => {
+      loadDashboardData();
+    }, [])
+  );
+
+  // PERHITUNGAN DASHBOARD
+  const totalBarang = products.length;
+
+  const totalStok = products.reduce(
+    (total, item) => total + Number(item.stock || 0),
+    0
+  );
+
+  const totalMasuk = transactions.filter(
+    item => item.type === 'Masuk'
+  ).length;
+
+  const totalKeluar = transactions.filter(
+    item => item.type === 'Keluar'
+  ).length;
+
   const handleNotification = () => {
     Alert.alert(
       'Notifikasi',
@@ -30,6 +80,7 @@ export default function HomeScreen() {
             Dashboard
           </Text>
         </View>
+
         <Pressable
           style={styles.notification}
           onPress={handleNotification}
@@ -44,10 +95,12 @@ export default function HomeScreen() {
         <Text style={styles.welcome}>
           Halo, Agustin! 👋
         </Text>
+
         <Text style={styles.welcomeDescription}>
           Selamat datang di Mobile Warehouse
           Management System.
         </Text>
+
         <Text style={styles.welcomeDescription}>
           NIM 202413002 • Sistem Informasi
         </Text>
@@ -60,18 +113,42 @@ export default function HomeScreen() {
       <View style={styles.statsContainer}>
         <View style={styles.statCard}>
           <Text style={styles.statIcon}>📦</Text>
-          <Text style={styles.statNumber}>150</Text>
-          <Text style={styles.statLabel}>Barang</Text>
+          <Text style={styles.statNumber}>
+            {totalBarang}
+          </Text>
+          <Text style={styles.statLabel}>
+            Total Barang
+          </Text>
         </View>
+
+        <View style={styles.statCard}>
+          <Text style={styles.statIcon}>📊</Text>
+          <Text style={styles.statNumber}>
+            {totalStok}
+          </Text>
+          <Text style={styles.statLabel}>
+            Total Stok
+          </Text>
+        </View>
+
         <View style={styles.statCard}>
           <Text style={styles.statIcon}>📥</Text>
-          <Text style={styles.statNumber}>42</Text>
-          <Text style={styles.statLabel}>Barang Masuk</Text>
+          <Text style={styles.statNumber}>
+            {totalMasuk}
+          </Text>
+          <Text style={styles.statLabel}>
+            Barang Masuk
+          </Text>
         </View>
+
         <View style={styles.statCard}>
           <Text style={styles.statIcon}>📤</Text>
-          <Text style={styles.statNumber}>24</Text>
-          <Text style={styles.statLabel}>Barang Keluar</Text>
+          <Text style={styles.statNumber}>
+            {totalKeluar}
+          </Text>
+          <Text style={styles.statLabel}>
+            Barang Keluar
+          </Text>
         </View>
       </View>
 
@@ -115,6 +192,7 @@ export default function HomeScreen() {
         <Text style={styles.infoTitle}>
           Informasi
         </Text>
+
         <Text style={styles.infoText}>
           Gunakan aplikasi ini untuk mengelola
           data barang dan aktivitas gudang
@@ -125,6 +203,7 @@ export default function HomeScreen() {
       <Text style={styles.footer}>
         Mobile Warehouse Management System
       </Text>
+
       <Text style={styles.version}>
         Modul 2 • React Native + Expo
       </Text>
@@ -193,27 +272,29 @@ const styles = StyleSheet.create({
   },
   statsContainer: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     justifyContent: 'space-between',
     marginBottom: 28,
   },
   statCard: {
-    width: '31%',
+    width: '48%',
     backgroundColor: '#ffffff',
     borderRadius: 15,
-    paddingVertical: 17,
+    paddingVertical: 20,
     alignItems: 'center',
+    marginBottom: 12,
   },
   statIcon: {
     fontSize: 24,
     marginBottom: 6,
   },
   statNumber: {
-    fontSize: 20,
+    fontSize: 22,
     fontWeight: '800',
-    color: '#3a2a5c',
+    color: '#7e57c2',
   },
   statLabel: {
-    fontSize: 11,
+    fontSize: 12,
     color: '#6b7280',
     marginTop: 4,
     textAlign: 'center',

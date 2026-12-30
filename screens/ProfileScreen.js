@@ -1,12 +1,15 @@
+
 import React from 'react';
+
 import {
   View,
   Text,
   StyleSheet,
   ScrollView,
+  Pressable,
 } from 'react-native';
 
-export default function ProfileScreen() {
+export default function ProfileScreen({ onLogout }) {
   return (
     <ScrollView style={styles.container}>
       <View style={styles.profileHeader}>
@@ -15,12 +18,15 @@ export default function ProfileScreen() {
             A
           </Text>
         </View>
+
         <Text style={styles.name}>
           Agustin Mahdatiara
         </Text>
+
         <Text style={styles.nim}>
           202413002
         </Text>
+
         <Text style={styles.prodi}>
           Sistem Informasi
         </Text>
@@ -30,17 +36,26 @@ export default function ProfileScreen() {
         <Text style={styles.sectionTitle}>
           Informasi Akun
         </Text>
+
         <View style={styles.row}>
           <Text style={styles.label}>Nama</Text>
-          <Text style={styles.value}>Agustin Mahdatiara</Text>
+          <Text style={styles.value}>
+            Agustin Mahdatiara
+          </Text>
         </View>
+
         <View style={styles.row}>
           <Text style={styles.label}>NIM</Text>
-          <Text style={styles.value}>202413002</Text>
+          <Text style={styles.value}>
+            202413002
+          </Text>
         </View>
+
         <View style={styles.row}>
           <Text style={styles.label}>Program Studi</Text>
-          <Text style={styles.value}>Sistem Informasi</Text>
+          <Text style={styles.value}>
+            Sistem Informasi
+          </Text>
         </View>
       </View>
 
@@ -48,6 +63,7 @@ export default function ProfileScreen() {
         <Text style={styles.sectionTitle}>
           Tentang Aplikasi
         </Text>
+
         <Text style={styles.description}>
           Mobile Warehouse Management System
           merupakan aplikasi pembelajaran
@@ -55,6 +71,16 @@ export default function ProfileScreen() {
           secara bertahap.
         </Text>
       </View>
+
+      {/* Tombol Logout */}
+      <Pressable
+        style={styles.logoutButton}
+        onPress={onLogout}
+      >
+        <Text style={styles.logoutText}>
+          Logout
+        </Text>
+      </Pressable>
     </ScrollView>
   );
 }
@@ -63,73 +89,99 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#f7f4fc',
-    paddingHorizontal: 20,
-    paddingTop: 55,
   },
+
   profileHeader: {
     alignItems: 'center',
-    marginBottom: 25,
+    paddingVertical: 30,
   },
+
   avatar: {
     width: 90,
     height: 90,
     borderRadius: 45,
     backgroundColor: '#7e57c2',
-    alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 12,
+    alignItems: 'center',
+    marginBottom: 15,
   },
+
   avatarText: {
+    fontSize: 36,
+    fontWeight: 'bold',
     color: '#ffffff',
-    fontSize: 34,
-    fontWeight: '800',
   },
+
   name: {
-    fontSize: 22,
-    fontWeight: '800',
+    fontSize: 20,
+    fontWeight: 'bold',
     color: '#3a2a5c',
   },
+
   nim: {
-    fontSize: 13,
-    color: '#7e57c2',
-    marginTop: 4,
+    fontSize: 14,
+    color: '#777777',
+    marginTop: 5,
   },
+
   prodi: {
-    fontSize: 13,
-    color: '#6b7280',
+    fontSize: 14,
+    color: '#777777',
     marginTop: 3,
   },
+
   card: {
     backgroundColor: '#ffffff',
-    borderRadius: 16,
-    padding: 18,
+    marginHorizontal: 20,
     marginBottom: 15,
+    padding: 18,
+    borderRadius: 12,
+    elevation: 2,
   },
+
   sectionTitle: {
     fontSize: 16,
-    fontWeight: '800',
+    fontWeight: 'bold',
     color: '#3a2a5c',
     marginBottom: 15,
   },
+
   row: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    paddingVertical: 10,
-    borderBottomWidth: 1,
-    borderBottomColor: '#edf0f3',
+    marginBottom: 12,
   },
+
   label: {
-    fontSize: 12,
-    color: '#6b7280',
+    fontSize: 14,
+    color: '#777777',
   },
+
   value: {
-    fontSize: 12,
-    fontWeight: '700',
+    fontSize: 14,
     color: '#3a2a5c',
+    fontWeight: '500',
   },
+
   description: {
-    fontSize: 13,
-    lineHeight: 21,
-    color: '#6b7280',
+    fontSize: 14,
+    color: '#666666',
+    lineHeight: 22,
+  },
+
+  logoutButton: {
+    backgroundColor: '#7e57c2',
+    padding: 15,
+    borderRadius: 10,
+    alignItems: 'center',
+    marginHorizontal: 20,
+    marginTop: 5,
+    marginBottom: 30,
+  },
+
+  logoutText: {
+    color: '#ffffff',
+    fontSize: 16,
+    fontWeight: 'bold',
   },
 });
